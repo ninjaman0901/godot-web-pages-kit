@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "godot-web-pages-kit"
+version = "0.1.0"
+description = "Package large threadless Godot 4 Web exports for Cloudflare Pages (25 MiB per-file limit) with integrity-verified sharding, client-side gzip WASM streaming, and optional native WebAudio looping."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "ninjaman0901" }]
+keywords = ["godot", "godot4", "web", "webgl", "cloudflare-pages", "wasm", "webaudio"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Topic :: Games/Entertainment",
+  "Topic :: Software Development :: Build Tools",
+]
+
+[project.scripts]
+godot-web-pages-kit = "godot_web_pages_kit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+godot_web_pages_kit = ["templates/*"]
